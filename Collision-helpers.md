@@ -5,6 +5,17 @@
 b2TestOverlap(a: Box2D.b2AABB | number, b: Box2D.b2AABB | number): boolean;
 ```
 
+Let's make three boxes. From left-to-right, they'll be: 0, 1, 2.  
+Each has a side length of 1 meter, and they're lined up edge-to-edge.
+
+<img width="148" alt="image" src="https://user-images.githubusercontent.com/6141784/99731024-30235080-2ab5-11eb-99b8-e1771832b107.png">
+
+We use `b2Shape#ComputeAABB(3)` to compute axis-aligned bounding boxes for each box.  
+Then we use `b2TestOverlap(2)` to determine whether those AABBs overlap.
+
+0 overlaps with 1 (just barely; they share an edge).  
+0 does not overlap with 2.
+
 ```ts
 const { b2_dynamicBody, b2AABB, b2TestOverlap, b2BodyDef, b2PolygonShape,
   b2Vec2 } = box2D;

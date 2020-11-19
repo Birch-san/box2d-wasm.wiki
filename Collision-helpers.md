@@ -43,7 +43,7 @@ for (let i = 0; i < boxCount; i++) {
   body.CreateFixture(square, 1);
   initPosition(body, i);
   const aABB = new b2AABB();
-  // the third parameter, childIndex, is unused by b2PolygonShape's implementation of ComputeAABB
+  // the third parameter, childIndex, is unused in b2PolygonShape's implementation of ComputeAABB
   square.ComputeAABB(aABB, body.GetTransform(), 0);
   aabbs.push(aABB);
 }

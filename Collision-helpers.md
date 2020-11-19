@@ -50,3 +50,94 @@ for (let i = 0; i < boxCount; i++) {
 console.log(b2TestOverlap(aabbs[0], aabbs[1])); // true; 0's right edge overlaps 1's left edge
 console.log(b2TestOverlap(aabbs[0], aabbs[2])); // false; 0's right edge is a meter horizontally left of 2's left edge
 ```
+
+# `b2TestOverlap(6)`
+
+```ts
+/** determine if two generic shapes overlap */
+b2TestOverlap(
+  shapeA: Box2D.b2Shape | number, indexA: number,
+  shapeB: Box2D.b2Shape | number, indexB: number,
+  xfA: Box2D.b2Transform | number, xfB: Box2D.b2Transform | number,
+): boolean;
+```
+
+Let's make a variety of shapes. From left-to-right, they'll be: 0, 1, 2 (circle, square, circle).  
+Each has a side length of 1 meter, and they're lined up edge-to-edge.
+
+<img width="123" alt="image" src="https://user-images.githubusercontent.com/6141784/99733247-c9a03180-2ab8-11eb-8c32-89b7c1e9213f.png">
+
+We use `b2TestOverlap(6)` to determine whether they overlap.
+
+0 overlaps with 1 (just barely; its tangent grazes 1's left edge).  
+0 does not overlap with 2.
+
+```ts
+const { b2_dynamicBody, b2TestOverlap, b2BodyDef, b2PolygonShape, b2CircleShape,
+  b2Vec2 } = box2D;
+const sideLengthMetres = 1;
+const square = new b2PolygonShape();
+square.SetAsBox(sideLengthMetres/2, sideLengthMetres/2);
+const circle = new b2CircleShape();
+circle.set_m_radius(sideLengthMetres/2);
+
+const ZERO = new b2Vec2(0, 0);
+const temp = new b2Vec2(0, 0);
+const initPosition = (body: Box2D.b2Body, index: number): void => {
+  temp.Set(sideLengthMetres*index, 0);
+  body.SetTransform(temp, 0);
+  body.SetLinearVelocity(ZERO);
+  body.SetAwake(true);
+  body.SetEnabled(true);
+}
+
+/** encapsulates properties each body needs for calculating collisions */
+interface CollisionParams {
+  shape: Box2D.b2Shape;
+  transform: Box2D.b2Transform;
+  childIndex: number;
+}
+const collisionParams: CollisionParams[] = [];
+const bodyCount = 3;
+for (let i = 0; i < bodyCount; i++) {
+  const bd = new b2BodyDef();
+  bd.set_type(b2_dynamicBody);
+  bd.set_position(ZERO);
+  const body = world.CreateBody(bd);
+  const shape = i % 2 ? square : circle;
+  body.CreateFixture(shape, 1);
+  initPosition(body, i);
+  collisionParams.push({
+    shape,
+    transform: body.GetTransform(),
+    /**
+     * only chain shapes have child shapes inside them.
+     * for other shapes (circle, edge, polygon): childIndex is unused
+     */
+    childIndex: 0
+  });
+}
+
+// convenience function for feeding CollisionParams structure into b2TestOverlap
+const testOverlap = (
+  {
+    shape: shape0,
+    transform: transform0,
+    childIndex: childIndex0
+  }: CollisionParams,
+  {
+    shape: shape1,
+    transform: transform1,
+    childIndex: childIndex1
+  }: CollisionParams,
+): boolean => b2TestOverlap(
+  shape0,
+  childIndex0,
+  shape1,
+  childIndex1,
+  transform0,
+  transform1
+  );
+console.log(testOverlap(collisionParams[0], collisionParams[1])); // true; 0's tangent grazes 1's left edge.
+console.log(testOverlap(collisionParams[0], collisionParams[2])); // false; 0 does not overlap 2.
+```

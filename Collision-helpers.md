@@ -4,6 +4,8 @@
 
 See [`box2d-wasm/Box2DModuleAugmentations.d.ts`](https://github.com/Birch-san/box2d-wasm/blob/master/box2d-wasm/Box2DModuleAugmentations.d.ts) for full list of helpers (be it for collision or otherwise).
 
+Note also that the `Box2D` instance returned is a subtype of `EmscriptenModule`. You can lookup the helpers that Emscripten provides at [`@types/emscripten`](https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/emscripten/index.d.ts#L43).
+
 # `b2TestOverlap(a, b)`
 
 ```ts

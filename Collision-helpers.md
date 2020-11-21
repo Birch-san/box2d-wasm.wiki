@@ -2,6 +2,8 @@
 - [`b2TestOverlap(shapeA, indexA, shapeB, indexB, xfA, xfB)`](#b2testoverlapshapea-indexa-shapeb-indexb-xfa-xfb)
 - [`b2CollidePolygonAndCircle(shapeA, indexA, shapeB, indexB, xfA, xfB)`](#b2collidepolygonandcircleshapea-indexa-shapeb-indexb-xfa-xfb)
 
+See [`box2d-wasm/Box2DModuleAugmentations.d.ts`](https://github.com/Birch-san/box2d-wasm/blob/master/box2d-wasm/Box2DModuleAugmentations.d.ts) for full list of helpers (be it for collision or otherwise).
+
 # `b2TestOverlap(a, b)`
 
 ```ts

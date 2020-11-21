@@ -1,3 +1,7 @@
+- [`b2TestOverlap(a, b)`](#b2testoverlapa-b)
+- [`b2TestOverlap(shapeA, indexA, shapeB, indexB, xfA, xfB)`](#b2testoverlapshapea-indexa-shapeb-indexb-xfa-xfb)
+- [`b2CollidePolygonAndCircle(shapeA, indexA, shapeB, indexB, xfA, xfB)`](#b2collidepolygonandcircleshapea-indexa-shapeb-indexb-xfa-xfb)
+
 # `b2TestOverlap(a, b)`
 
 ```ts
